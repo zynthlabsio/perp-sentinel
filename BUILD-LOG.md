@@ -224,6 +224,48 @@ retry continues each work session.
     text present).
   - README now links the live dashboard (commit `d3755cf`).
 
+## 2026-12-02 (night) — Deposit retry #4 + 7 Dec milestone DONE: README final + demo video ✅
+
+- **Real-path retry #4 (this session):** `node scripts/fund-devnet.mjs`
+  re-run — wallet state intact (7.26 devnet SOL, 10,000 faucet USDC,
+  Drift user initialized), deposit failed again with the identical
+  chain-wide `SpotMarketNotFound` (`depositBlocked:
+  drift-devnet-deployment`; run log `fund-retry-4.log` in the project
+  workspace). The deployment is still broken; the retry continues each
+  work session.
+- **README final (commit `9d16e48`):** submission-grade rewrite of the
+  repo README — the problem, the five-stage loop, the live dashboard,
+  the demonstrated guardian scenario (full table), the guardian rules
+  and caps, an architecture map, the risk-band table, a
+  verify-it-yourself section (13/13 hash chain + anchors, three
+  Explorer links), a run-it table for every script, and the honest
+  Status section. This BUILD-LOG.md is now also committed in the repo
+  as the public build record and linked from the README.
+- **Demo video DONE ✅:** built with the TailScout pipeline (headless
+  Chromium stills + ffmpeg zoompan/fades, Helio TTS narration, burned-in
+  captions) in `~/workspace/perps-hackathon/demo/` (`SCRIPT.md` there
+  holds the full narration + shot list; rebuild with
+  `python3 build_video.py`, `TMPDIR=~/workspace/tmp`).
+  - **Delivered at `~/workspace/perps-hackathon/perp-sentinel-demo.mp4`**
+    (working copy `demo/perp-sentinel-demo.mp4`). Specs: **2:39.5
+    (159.5 s), 1920×1080, 30 fps, H.264 + AAC, 30,267,567 bytes** —
+    under the 3-minute cap.
+  - 12 scenes: title → problem → **real dashboard screenshots** (SIM
+    banner + state/position cards; decision-log timeline incl. both
+    "Guardian acted" rows) → flow + band chips → scenario price-path
+    chart ($90→$57→$74) → DANGER card → CRITICAL timeline stage →
+    outcome card → anchor-tx record card → honest-status card → close
+    card with repo + dashboard URLs.
+  - Narration: 370 words, 5 TTS segments (Helio), 43 caption cues
+    (`demo/captions.srt` kept alongside for a captioned upload).
+  - The anchor card's values were re-verified live against
+    `api.devnet.solana.com` during production: CRITICAL-cycle anchor
+    `k5uP1abg…DHPSKpG`, slot 528,629,461, 2026-12-02T10:07:42Z, status
+    Ok, memo `perpsentinel:20261202-100741:debb5800…f03396` — matches
+    the decision-log digest byte-for-byte.
+  - **Not uploaded anywhere** — YouTube upload and the
+    hackathons.solana.com submission are the parent's 8 Dec steps.
+
 ## Milestones
 
 - [x] 2 Dec — scout, concept, repo, scaffold
@@ -243,7 +285,10 @@ retry continues each work session.
 - [x] 6 Dec — public dashboard on GitHub Pages ✅ done 2 Dec:
       https://zynthlabsio.github.io/perp-sentinel/ (verified live,
       see the late-evening entry above)
-- [ ] 7 Dec — polish, README final, demo script, record ≤3 min video
+- [x] 7 Dec — polish, README final, demo script, record ≤3 min video ✅
+      done 2 Dec: README submission-grade (commit `9d16e48`); video
+      2:39.5 at ~/workspace/perps-hackathon/perp-sentinel-demo.mp4
+      (see the night entry above)
 - [ ] 8 Dec — final verification; submit on hackathons.solana.com with buffer
 
 ## Risks / open questions
