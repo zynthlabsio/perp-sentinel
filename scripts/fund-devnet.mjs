@@ -122,9 +122,15 @@ try {
         `Deposit did not land: Drift spot USDC = ${snap.account.spotUsdcUsd}`
       );
     }
-    out.steps.push(
-      `deposited ${topUp.toLocaleString()} USDC collateral (${out.depositTx || "verified by state"})`
-    );
+    if (snap.account.spotUsdcUsd >= DRIFT_DEPOSIT_USDC - 0.01) {
+      out.steps.push(
+        `deposited ${topUp.toLocaleString()} USDC collateral (${out.depositTx || "verified by state"})`
+      );
+    } else {
+      out.steps.push(
+        `deposit BLOCKED by the Drift devnet deployment (SpotMarketNotFound); ${topUp.toLocaleString()} USDC remains in the wallet`
+      );
+    }
   }
   out.driftSpotUsdc = snap.account.spotUsdcUsd;
   out.walletUsdcAfter = await walletUsdc();
