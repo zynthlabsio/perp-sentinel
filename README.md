@@ -35,10 +35,19 @@ possible price. Charts don't stand guard. An agent can.
    anchored in a Solana memo transaction, so the agent's track record is
    publicly verifiable and cannot be rewritten after the fact.
 
+## Live dashboard
+
+**https://zynthlabsio.github.io/perp-sentinel/** — the current guarded
+position, its risk band, the guardian's interventions, and the full
+hash-chained decision log with every digest linked to its Solana devnet
+memo anchor. The page is static; its data snapshot
+(`docs/dashboard-data.json`) is generated from the decision log by
+`node scripts/export-dashboard.mjs`.
+
 ## Status
 
-Under active construction (2–8 Dec 2026). See `docs/` and the build log in
-the project workspace for milestones.
+Under active construction (2–8 Dec 2026). See the build log in the
+project workspace for milestones.
 
 **Simulation mode (honest disclosure).** The Drift devnet program was
 redeployed on 2026-04-22 and its current build rejects every market
