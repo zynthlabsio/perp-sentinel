@@ -40,6 +40,21 @@ possible price. Charts don't stand guard. An agent can.
 Under active construction (2–8 Dec 2026). See `docs/` and the build log in
 the project workspace for milestones.
 
+**Simulation mode (honest disclosure).** The Drift devnet program was
+redeployed on 2026-04-22 and its current build rejects every market
+load: deposits and order placements fail chain-wide with
+`SpotMarketNotFound` / `PerpMarketNotFound` — for all users, verified
+against independent third-party transactions. PerpSentinel's real
+deposit/position scripts are canonical and ready, and the read path
+(monitor → risk engine) runs live against the real account. Until the
+deployment is repaired, the guardian danger scenario runs in a clearly
+labelled simulation mode (`npm run watch:sim`): a local simulated
+Drift-like account feeds the *same* risk engine, guardian playbook,
+hash-chained decision log and Solana memo anchoring. Simulated cycles
+are labelled `SIMULATED POSITION — Drift devnet deployment unavailable`
+in code, log entries and dashboard text; the memo anchors are real
+devnet transactions, verifiable with `node scripts/verify-log.mjs`.
+
 ## Safety
 
 Devnet only. Guardian actions are hard-capped by config, a kill switch halts

@@ -10,6 +10,7 @@
     "open-position": "node scripts/open-position.mjs",
     "watch": "node scripts/watch.mjs",
     "watch:sim": "node scripts/watch-sim.mjs",
+    "verify:log": "node scripts/verify-log.mjs",
     "test:risk": "node scripts/test-risk.mjs",
     "test:sim": "node scripts/test-sim.mjs"
   },
