@@ -1,0 +1,14 @@
+{
+  "name": "perp-sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PerpSentinel — an autonomous liquidation guardian for Solana perps (Drift, devnet).",
+  "scripts": {
+    "smoke:drift": "node scripts/smoke-drift.mjs"
+  },
+  "dependencies": {
+    "@drift-labs/sdk": "2.156.0",
+    "@solana/web3.js": "^1.98.0"
+  }
+}

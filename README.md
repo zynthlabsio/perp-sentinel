@@ -1,0 +1,46 @@
+# PerpSentinel
+
+**An autonomous liquidation guardian for Solana perps.**
+
+PerpSentinel watches your leveraged [Drift](https://www.drift.trade) positions
+around the clock, measures exactly how close liquidation is, and — in guardian
+mode — acts to protect the position before the market takes it.
+
+Built by **Zynth Labs** for the Solana Foundation's
+[Perps & Prediction Markets Hackathon](https://hackathons.solana.com/hackathons/perps-and-prediction-markets)
+(December 2026). Everything in this repo was built during the hackathon
+window, from an empty repository.
+
+## The problem
+
+Leveraged perps traders get liquidated while they sleep. Liquidation is not a
+gentle margin call: keepers close the position at a penalty, at the worst
+possible price. Charts don't stand guard. An agent can.
+
+## What it does
+
+1. **Watch** — reads a Drift account's perp positions on Solana devnet in
+   real time: size, entry, mark/oracle price, unrealized PnL, margin.
+2. **Measure** — a transparent, deterministic risk engine computes health
+   factor, liquidation price, and distance-to-liquidation per position and
+   for the account.
+3. **Warn** — risk bands (SAFE / WATCH / DANGER / CRITICAL) on a live public
+   dashboard.
+4. **Act** — in guardian mode, a position that crosses DANGER triggers a
+   pre-authorized protective playbook on devnet: a reduce-only partial close
+   sized to restore the target health band, or a margin top-up from reserve.
+   The agent can only ever *reduce* risk — it can never open or increase a
+   position.
+5. **Prove** — every decision is written to a log whose SHA-256 digest is
+   anchored in a Solana memo transaction, so the agent's track record is
+   publicly verifiable and cannot be rewritten after the fact.
+
+## Status
+
+Under active construction (2–8 Dec 2026). See `docs/` and the build log in
+the project workspace for milestones.
+
+## Safety
+
+Devnet only. Guardian actions are hard-capped by config, a kill switch halts
+the loop, and no mainnet funds are ever touched.
