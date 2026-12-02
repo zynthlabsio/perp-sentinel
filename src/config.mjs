@@ -58,8 +58,41 @@ export const GUARDIAN = {
   enabled: process.env.PERPSENTINEL_GUARDIAN === "1",
   triggerBand: "DANGER",
   targetBand: "WATCH",
+  // "Restored" means solidly inside the target band, not on its edge:
+  // the playbook sizes actions until both dimensions clear these.
+  targetHealthFactor: 1.8,
+  targetDistancePct: 16,
   maxReduceFractionPerAction: 0.5,
+  maxTopUpUsdPerAction: 400,
   killSwitch: process.env.PERPSENTINEL_KILL_SWITCH === "1",
+};
+
+// Simulation mode (added 2026-12-02, parent decision — see BUILD-LOG).
+// The Drift devnet program deployment is broken chain-wide (deposits and
+// orders fail with SpotMarketNotFound / PerpMarketNotFound for every
+// user since the 2026-04-22 redeploy), so the guardian danger scenario
+// runs against a local simulated Drift-like account that feeds the SAME
+// risk engine, decision log and memo anchoring as the real monitor.
+// Every sim artifact — code, log entries, dashboard text — carries the
+// label below. The moment the real deployment accepts a deposit, the
+// real path (scripts/fund-devnet.mjs + open-position.mjs + watch.mjs)
+// takes over unchanged.
+export const SIM_LABEL =
+  "SIMULATED POSITION — Drift devnet deployment unavailable, see BUILD-LOG";
+export const SIM = {
+  label: SIM_LABEL,
+  // Mirrors the intended real funding split: 5,000 USDC collateral
+  // deposited, 5,000 USDC held back as the guardian's top-up reserve.
+  collateralUsd: 5_000,
+  reserveUsd: 5_000,
+  // SOL-PERP margin ratios (Drift-style): maintenance is half of initial.
+  maintenanceMarginRatio: 0.05,
+  initialMarginRatio: 0.1,
+  // Scenario: a 150 SOL long opened at $90 (≈2.7x) rides a scripted
+  // price path down through WATCH and DANGER, gaps to CRITICAL, the
+  // guardian acts at each trigger, and the price recovers.
+  openBaseSol: 150,
+  pricePathUsd: [90, 86, 81, 76, 71, 67, 57, 62, 68, 74],
 };
 
 // Runtime data (gitignored).

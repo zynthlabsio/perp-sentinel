@@ -9,7 +9,9 @@
     "fund": "node scripts/fund-devnet.mjs",
     "open-position": "node scripts/open-position.mjs",
     "watch": "node scripts/watch.mjs",
-    "test:risk": "node scripts/test-risk.mjs"
+    "watch:sim": "node scripts/watch-sim.mjs",
+    "test:risk": "node scripts/test-risk.mjs",
+    "test:sim": "node scripts/test-sim.mjs"
   },
   "dependencies": {
     "@drift-labs/sdk": "2.156.0",
